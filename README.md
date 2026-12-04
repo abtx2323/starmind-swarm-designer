@@ -1,69 +1,57 @@
 # Starmind Swarm Designer
 
-Interactive 3D designer for orbital AI compute constellations, inspired by SpaceX's **Starmind** concept.
+Interactive 3D designer for orbital AI compute constellations, inspired by SpaceX's Starmind concept.
 
 Design satellite swarms that operate in tight clusters linked by high-bandwidth laser interconnects for coherent in-orbit compute.
 
 ## Live Demo
 
-Open `index.html` directly in any modern browser, or enable GitHub Pages on this repo to host it (Settings → Pages → Deploy from branch `main` / root).
+Open `index.html` directly in any modern browser, or enable GitHub Pages (Settings → Pages → Deploy from branch `main` / root).
 
 ## Features
 
-- Full 3D Earth + atmosphere + starfield
+- Full 3D Earth with atmosphere and starfield
 - Configurable orbital planes, satellites per plane, cluster size, altitude, and inclination
-- Dynamic laser mesh visualization between satellites in each compute cluster
-- Live metrics (total sats, clusters, estimated PFLOPS)
-- **Starmind Mode** preset and Randomize button
+- Dynamic laser mesh visualization with animated data packets between satellites in each cluster
+- Live metrics (total satellites, clusters, estimated PFLOPS)
+- Starmind Mode preset, Randomize, and Export Config (JSON)
 - Orbit controls (drag to rotate, scroll to zoom)
 
-## Why This Exists
+## Background
 
-SpaceX has described Starmind as clusters of ~10 satellites linked by ~10 Tbps lasers so they can act as coherent compute units in orbit. This tool makes that idea tangible and editable for engineers, builders, and anyone curious about orbital AI.
+SpaceX has described Starmind as clusters of approximately 10 satellites linked by ~10 Tbps lasers so they can act as coherent compute units in orbit. This tool makes that idea tangible and editable.
 
-## How to Run Locally
+## How to Run
 
 ```bash
-# Just open the file
 open index.html
 ```
 
-Or serve it:
+Or serve locally:
 
 ```bash
 python3 -m http.server 8080
-# then visit http://localhost:8080
 ```
 
 ## Extending It
 
-The code is a single self-contained HTML file using Three.js. Easy places to improve:
+Single self-contained HTML file using Three.js. Natural next improvements:
 
-- Replace the simple Earth material with a proper day/night texture
-- Add real TLE propagation (SGP4)
-- Improve cluster topology (star vs mesh vs ring)
-- Add ground station coverage beams
-- Export constellation configs
-- Scale to larger numbers with better instancing / LOD
+- Proper day/night terminator and city lights
+- Real TLE propagation (SGP4)
+- Ground coverage beams
+- Named presets / load configs
+- Higher-fidelity cluster topologies and performance scaling
 
 ## Related Projects
 
-There are several excellent satellite visualizers out there:
+Other satellite visualization tools:
 
-- **[starlink-viz](https://github.com/juliensimon/starlink-viz)** — real-time Starlink tracker with SGP4, dish telemetry, and ISL routing
-- **[starmind-atlas](https://github.com/tz0127302-cell/starmind-atlas)** — educational atlas of the FCC-authorized Starmind shells (up to 1M points)
-- **[Perigee](https://perigee.info/)** / **earthOS** / **SatDeck** — high-performance real-time viewers of actual catalogued objects
+- [starlink-viz](https://github.com/juliensimon/starlink-viz) — real-time Starlink tracker
+- [starmind-atlas](https://github.com/tz0127302-cell/starmind-atlas) — educational atlas of proposed Starmind shells
 
-This project is intentionally simpler and focused on **designing** the cluster topology and compute mesh rather than tracking real satellites.
-
-## Benefits of Putting This on GitHub
-
-- Version history for every change
-- Easy collaboration and pull requests
-- GitHub Pages for free public hosting
-- Discoverability by other builders and SpaceX-interested engineers
-- Clean place to grow it into a more serious tool (SGP4, real textures, export, etc.)
+This project focuses on designing cluster topology and compute mesh rather than tracking real satellites.
 
 ---
 
-Built for builders and orbital engineers. Fork it, improve it, launch it.
+Fork it, improve it, launch it.
