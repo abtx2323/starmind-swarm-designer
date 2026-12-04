@@ -42,78 +42,23 @@
     margin-bottom: 16px;
     letter-spacing: 0.5px;
   }
-  .control-group {
-    margin-bottom: 14px;
-  }
-  label {
-    display: block;
-    font-size: 0.8rem;
-    color: #aaa;
-    margin-bottom: 4px;
-  }
-  input[type="range"] {
-    width: 100%;
-    accent-color: #00d4ff;
-  }
-  .value-display {
-    float: right;
-    color: #00d4ff;
-    font-weight: 600;
-    font-variant-numeric: tabular-nums;
-  }
-  .metrics {
-    margin-top: 16px;
-    padding-top: 12px;
-    border-top: 1px solid rgba(255,255,255,0.1);
-    font-size: 0.85rem;
-  }
-  .metric {
-    display: flex;
-    justify-content: space-between;
-    margin-bottom: 6px;
-  }
-  .metric span:last-child {
-    color: #00ffaa;
-    font-weight: 600;
-  }
-  .buttons {
-    margin-top: 16px;
-    display: flex;
-    gap: 8px;
-  }
+  .control-group { margin-bottom: 14px; }
+  label { display: block; font-size: 0.8rem; color: #aaa; margin-bottom: 4px; }
+  input[type="range"] { width: 100%; accent-color: #00d4ff; }
+  .value-display { float: right; color: #00d4ff; font-weight: 600; font-variant-numeric: tabular-nums; }
+  .metrics { margin-top: 16px; padding-top: 12px; border-top: 1px solid rgba(255,255,255,0.1); font-size: 0.85rem; }
+  .metric { display: flex; justify-content: space-between; margin-bottom: 6px; }
+  .metric span:last-child { color: #00ffaa; font-weight: 600; }
+  .buttons { margin-top: 16px; display: flex; gap: 8px; }
   button {
-    flex: 1;
-    background: rgba(0, 212, 255, 0.15);
-    border: 1px solid #00d4ff;
-    color: #00d4ff;
-    padding: 8px 12px;
-    border-radius: 6px;
-    cursor: pointer;
-    font-size: 0.8rem;
-    transition: all 0.2s;
+    flex: 1; background: rgba(0, 212, 255, 0.15); border: 1px solid #00d4ff; color: #00d4ff;
+    padding: 8px 12px; border-radius: 6px; cursor: pointer; font-size: 0.8rem; transition: all 0.2s;
   }
-  button:hover {
-    background: rgba(0, 212, 255, 0.3);
-    color: #fff;
-  }
-  .footer-note {
-    position: absolute;
-    bottom: 16px;
-    left: 20px;
-    font-size: 0.7rem;
-    color: #555;
-    z-index: 10;
-  }
+  button:hover { background: rgba(0, 212, 255, 0.3); color: #fff; }
+  .footer-note { position: absolute; bottom: 16px; left: 20px; font-size: 0.7rem; color: #555; z-index: 10; }
   .legend {
-    position: absolute;
-    bottom: 20px;
-    right: 20px;
-    background: rgba(10, 12, 18, 0.75);
-    padding: 10px 14px;
-    border-radius: 8px;
-    font-size: 0.75rem;
-    z-index: 10;
-    border: 1px solid rgba(255,255,255,0.1);
+    position: absolute; bottom: 20px; right: 20px; background: rgba(10, 12, 18, 0.75);
+    padding: 10px 14px; border-radius: 8px; font-size: 0.75rem; z-index: 10; border: 1px solid rgba(255,255,255,0.1);
   }
 </style>
 </head>
@@ -122,56 +67,29 @@
   <div class="ui-panel">
     <h1>Starmind Swarm</h1>
     <div class="subtitle">Orbital AI Compute Designer</div>
-    
-    <div class="control-group">
-      <label>Orbital Planes <span class="value-display" id="planesVal">8</span></label>
-      <input type="range" id="planes" min="2" max="24" value="8">
-    </div>
-    <div class="control-group">
-      <label>Sats per Plane <span class="value-display" id="satsVal">48</span></label>
-      <input type="range" id="satsPerPlane" min="12" max="120" value="48">
-    </div>
-    <div class="control-group">
-      <label>Cluster Size <span class="value-display" id="clusterVal">10</span></label>
-      <input type="range" id="clusterSize" min="4" max="20" value="10">
-    </div>
-    <div class="control-group">
-      <label>Altitude (km) <span class="value-display" id="altVal">550</span></label>
-      <input type="range" id="altitude" min="400" max="1200" value="550">
-    </div>
-    <div class="control-group">
-      <label>Inclination <span class="value-display" id="incVal">53°</span></label>
-      <input type="range" id="inclination" min="0" max="90" value="53">
-    </div>
-
+    <div class="control-group"><label>Orbital Planes <span class="value-display" id="planesVal">8</span></label><input type="range" id="planes" min="2" max="24" value="8"></div>
+    <div class="control-group"><label>Sats per Plane <span class="value-display" id="satsVal">48</span></label><input type="range" id="satsPerPlane" min="12" max="120" value="48"></div>
+    <div class="control-group"><label>Cluster Size <span class="value-display" id="clusterVal">10</span></label><input type="range" id="clusterSize" min="4" max="20" value="10"></div>
+    <div class="control-group"><label>Altitude (km) <span class="value-display" id="altVal">550</span></label><input type="range" id="altitude" min="400" max="1200" value="550"></div>
+    <div class="control-group"><label>Inclination <span class="value-display" id="incVal">53°</span></label><input type="range" id="inclination" min="0" max="90" value="53"></div>
     <div class="metrics">
       <div class="metric"><span>Total Satellites</span><span id="totalSats">384</span></div>
       <div class="metric"><span>Compute Clusters</span><span id="totalClusters">38</span></div>
       <div class="metric"><span>Est. Compute</span><span id="compute">~380 PFLOPS</span></div>
       <div class="metric"><span>Laser Mesh</span><span id="laserLinks">Active</span></div>
     </div>
-
     <div class="buttons">
       <button id="starmindPreset">Starmind Mode</button>
       <button id="randomize">Randomize</button>
     </div>
   </div>
-
-  <div class="legend">
-    Cyan nodes = AI satellites<br>
-    Blue lines = 10+ Tbps laser links<br>
-    Drag to orbit · Scroll to zoom
-  </div>
+  <div class="legend">Colored nodes = clusters<br>Blue lines = laser mesh<br>Drag to orbit · Scroll to zoom</div>
   <div class="footer-note">Inspired by SpaceX Starmind • Built for builders & orbital engineers</div>
 </div>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
 <script>
-// Starmind Swarm Designer
-// Interactive orbital AI satellite constellation visualizer
-// Inspired by SpaceX's Starmind concept: clusters of ~10 sats linked by high-bandwidth lasers for in-orbit compute
-
 const container = document.getElementById('container');
 const scene = new THREE.Scene();
 const camera = new THREE.PerspectiveCamera(60, window.innerWidth / window.innerHeight, 0.1, 1000);
@@ -180,74 +98,56 @@ renderer.setSize(window.innerWidth, window.innerHeight);
 renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
 container.appendChild(renderer.domElement);
 
-// Controls
 const controls = new THREE.OrbitControls(camera, renderer.domElement);
 controls.enableDamping = true;
 controls.dampingFactor = 0.05;
 controls.minDistance = 3;
 controls.maxDistance = 20;
 
-// Lighting
 const ambient = new THREE.AmbientLight(0x222244, 0.6);
 scene.add(ambient);
 const sun = new THREE.DirectionalLight(0xffffff, 1.2);
 sun.position.set(5, 3, 5);
 scene.add(sun);
 
-// Earth
+// Earth with Blue Marble texture
 const earthGeo = new THREE.SphereGeometry(1, 64, 64);
-const earthMat = new THREE.MeshPhongMaterial({
-  color: 0x1a4a7a,
-  shininess: 15,
-  specular: 0x333333
-});
+const earthMat = new THREE.MeshPhongMaterial({ color: 0x1a4a7a, shininess: 15, specular: 0x333333 });
 const earth = new THREE.Mesh(earthGeo, earthMat);
 scene.add(earth);
 
-// Atmosphere glow
+const textureLoader = new THREE.TextureLoader();
+textureLoader.load(
+  'https://unpkg.com/three-globe@2.31.1/example/img/earth-blue-marble.jpg',
+  (texture) => {
+    earthMat.map = texture;
+    earthMat.needsUpdate = true;
+  },
+  undefined,
+  () => console.warn('Earth texture failed to load, using solid color')
+);
+
 const atmosGeo = new THREE.SphereGeometry(1.06, 64, 64);
-const atmosMat = new THREE.MeshBasicMaterial({
-  color: 0x4db2ff,
-  transparent: true,
-  opacity: 0.12,
-  side: THREE.BackSide
-});
+const atmosMat = new THREE.MeshBasicMaterial({ color: 0x4db2ff, transparent: true, opacity: 0.12, side: THREE.BackSide });
 const atmosphere = new THREE.Mesh(atmosGeo, atmosMat);
 scene.add(atmosphere);
 
-// Stars
 const starGeo = new THREE.BufferGeometry();
-const starCount = 3000;
-const starPositions = new Float32Array(starCount * 3);
-for (let i = 0; i < starCount * 3; i++) {
-  starPositions[i] = (Math.random() - 0.5) * 200;
-}
+const starPositions = new Float32Array(3000 * 3);
+for (let i = 0; i < starPositions.length; i++) starPositions[i] = (Math.random() - 0.5) * 200;
 starGeo.setAttribute('position', new THREE.BufferAttribute(starPositions, 3));
-const starMat = new THREE.PointsMaterial({ color: 0xffffff, size: 0.05, sizeAttenuation: true });
-const stars = new THREE.Points(starGeo, starMat);
-scene.add(stars);
+scene.add(new THREE.Points(starGeo, new THREE.PointsMaterial({ color: 0xffffff, size: 0.05, sizeAttenuation: true })));
 
 camera.position.set(0, 2.5, 6);
 controls.update();
 
-// Constellation state
 let satellites = null;
 let laserLines = null;
-let currentParams = {
-  planes: 8,
-  satsPerPlane: 48,
-  clusterSize: 10,
-  altitude: 550,
-  inclination: 53
-};
+let currentParams = { planes: 8, satsPerPlane: 48, clusterSize: 10, altitude: 550, inclination: 53 };
 
-function getRadius(altKm) {
-  // Earth radius ~6371 km, scale so Earth = 1 unit
-  return 1 + (altKm / 6371);
-}
+function getRadius(altKm) { return 1 + (altKm / 6371); }
 
 function buildConstellation() {
-  // Remove old
   if (satellites) scene.remove(satellites);
   if (laserLines) scene.remove(laserLines);
 
@@ -256,21 +156,19 @@ function buildConstellation() {
   const totalSats = planes * satsPerPlane;
   const clusters = Math.floor(totalSats / clusterSize);
 
-  // Update metrics
   document.getElementById('totalSats').textContent = totalSats.toLocaleString();
   document.getElementById('totalClusters').textContent = clusters;
   document.getElementById('compute').textContent = `~${(clusters * 10).toLocaleString()} PFLOPS`;
   document.getElementById('laserLinks').textContent = `${clusters} clusters`;
 
-  // Instanced satellites
   const satGeo = new THREE.SphereGeometry(0.018, 8, 8);
-  const satMat = new THREE.MeshBasicMaterial({ color: 0x00d4ff });
+  const satMat = new THREE.MeshBasicMaterial({ color: 0xffffff });
   satellites = new THREE.InstancedMesh(satGeo, satMat, totalSats);
+  satellites.instanceColor = new THREE.InstancedBufferAttribute(new Float32Array(totalSats * 3), 3);
+
   const matrix = new THREE.Matrix4();
   const position = new THREE.Vector3();
-  const quaternion = new THREE.Quaternion();
-  const scale = new THREE.Vector3(1, 1, 1);
-
+  const color = new THREE.Color();
   let satIndex = 0;
   const planeAngleStep = (Math.PI * 2) / planes;
   const satAngleStep = (Math.PI * 2) / satsPerPlane;
@@ -278,61 +176,63 @@ function buildConstellation() {
   for (let p = 0; p < planes; p++) {
     const planeOffset = p * planeAngleStep;
     const inc = THREE.MathUtils.degToRad(inclination);
-    
     for (let s = 0; s < satsPerPlane; s++) {
-      const angle = s * satAngleStep + planeOffset * 0.3; // slight offset for visual interest
+      const angle = s * satAngleStep + planeOffset * 0.3;
       position.set(
         Math.cos(angle) * radius * Math.cos(inc * (p % 2 === 0 ? 1 : 0.7)),
         Math.sin(inc) * radius * 0.3 * Math.sin(planeOffset),
         Math.sin(angle) * radius
       );
-      matrix.compose(position, quaternion, scale);
+      matrix.compose(position, new THREE.Quaternion(), new THREE.Vector3(1,1,1));
       satellites.setMatrixAt(satIndex, matrix);
+
+      // Color by cluster
+      const clusterId = Math.floor(satIndex / clusterSize);
+      color.setHSL((clusterId * 0.13) % 1, 0.7, 0.55);
+      satellites.setColorAt(satIndex, color);
       satIndex++;
     }
   }
   satellites.instanceMatrix.needsUpdate = true;
+  satellites.instanceColor.needsUpdate = true;
   scene.add(satellites);
 
-  // Laser links within clusters (simplified: connect sequential in groups)
   laserLines = new THREE.Group();
   scene.add(laserLines);
 }
 
-// Dynamic laser update
 function updateLasers() {
   if (!satellites || !laserLines) return;
   laserLines.clear();
-  
+
   const { clusterSize } = currentParams;
   const total = satellites.count;
   const clusters = Math.floor(total / clusterSize);
-  const lineMat = new THREE.LineBasicMaterial({ color: 0x0088ff, transparent: true, opacity: 0.4 });
-  
+  const lineMat = new THREE.LineBasicMaterial({ color: 0x00aaff, transparent: true, opacity: 0.35 });
   const dummy = new THREE.Object3D();
   const pos1 = new THREE.Vector3();
   const pos2 = new THREE.Vector3();
 
-  for (let c = 0; c < Math.min(clusters, 40); c++) { // limit for performance
+  for (let c = 0; c < Math.min(clusters, 50); c++) {
     const base = c * clusterSize;
-    for (let i = 0; i < clusterSize - 1; i++) {
-      const i1 = base + i;
-      const i2 = base + i + 1;
-      if (i2 >= total) continue;
-      
-      satellites.getMatrixAt(i1, dummy.matrix);
-      pos1.setFromMatrixPosition(dummy.matrix);
-      satellites.getMatrixAt(i2, dummy.matrix);
-      pos2.setFromMatrixPosition(dummy.matrix);
-      
-      const geo = new THREE.BufferGeometry().setFromPoints([pos1, pos2]);
-      const line = new THREE.Line(geo, lineMat);
-      laserLines.add(line);
+    const size = Math.min(clusterSize, total - base);
+    // Denser mesh: connect each to next 2 neighbors (ring-like)
+    for (let i = 0; i < size; i++) {
+      for (let offset = 1; offset <= 2 && offset < size; offset++) {
+        const i1 = base + i;
+        const i2 = base + ((i + offset) % size);
+        if (i2 >= total) continue;
+        satellites.getMatrixAt(i1, dummy.matrix);
+        pos1.setFromMatrixPosition(dummy.matrix);
+        satellites.getMatrixAt(i2, dummy.matrix);
+        pos2.setFromMatrixPosition(dummy.matrix);
+        const geo = new THREE.BufferGeometry().setFromPoints([pos1, pos2]);
+        laserLines.add(new THREE.Line(geo, lineMat));
+      }
     }
   }
 }
 
-// UI bindings
 const planesSlider = document.getElementById('planes');
 const satsSlider = document.getElementById('satsPerPlane');
 const clusterSlider = document.getElementById('clusterSize');
@@ -345,26 +245,18 @@ function updateFromUI() {
   currentParams.clusterSize = parseInt(clusterSlider.value);
   currentParams.altitude = parseInt(altSlider.value);
   currentParams.inclination = parseInt(incSlider.value);
-
   document.getElementById('planesVal').textContent = currentParams.planes;
   document.getElementById('satsVal').textContent = currentParams.satsPerPlane;
   document.getElementById('clusterVal').textContent = currentParams.clusterSize;
   document.getElementById('altVal').textContent = currentParams.altitude;
   document.getElementById('incVal').textContent = currentParams.inclination + '°';
-
   buildConstellation();
 }
 
-[planesSlider, satsSlider, clusterSlider, altSlider, incSlider].forEach(el => {
-  el.addEventListener('input', updateFromUI);
-});
+[planesSlider, satsSlider, clusterSlider, altSlider, incSlider].forEach(el => el.addEventListener('input', updateFromUI));
 
 document.getElementById('starmindPreset').addEventListener('click', () => {
-  planesSlider.value = 16;
-  satsSlider.value = 80;
-  clusterSlider.value = 10;
-  altSlider.value = 550;
-  incSlider.value = 53;
+  planesSlider.value = 16; satsSlider.value = 80; clusterSlider.value = 10; altSlider.value = 550; incSlider.value = 53;
   updateFromUI();
 });
 
@@ -377,31 +269,23 @@ document.getElementById('randomize').addEventListener('click', () => {
   updateFromUI();
 });
 
-// Initial build
 updateFromUI();
 
-// Animation
 let time = 0;
 function animate() {
   requestAnimationFrame(animate);
   time += 0.002;
-
-  // Rotate Earth slowly
   earth.rotation.y += 0.0015;
   atmosphere.rotation.y += 0.0015;
 
-  // Animate satellite positions (orbital motion)
   if (satellites) {
     const { planes, satsPerPlane, altitude, inclination } = currentParams;
     const radius = getRadius(altitude);
     const matrix = new THREE.Matrix4();
     const position = new THREE.Vector3();
-    const quaternion = new THREE.Quaternion();
-    const scale = new THREE.Vector3(1, 1, 1);
     let idx = 0;
     const planeStep = (Math.PI * 2) / planes;
     const satStep = (Math.PI * 2) / satsPerPlane;
-
     for (let p = 0; p < planes; p++) {
       const planePhase = p * planeStep;
       const inc = THREE.MathUtils.degToRad(inclination);
@@ -412,7 +296,7 @@ function animate() {
           Math.sin(angle * 0.7 + planePhase) * radius * 0.15 * Math.sin(inc),
           Math.sin(angle) * radius
         );
-        matrix.compose(position, quaternion, scale);
+        matrix.compose(position, new THREE.Quaternion(), new THREE.Vector3(1,1,1));
         satellites.setMatrixAt(idx, matrix);
         idx++;
       }
@@ -420,17 +304,13 @@ function animate() {
     satellites.instanceMatrix.needsUpdate = true;
   }
 
-  // Update laser lines less frequently for performance
-  if (Math.floor(time * 10) % 3 === 0) {
-    updateLasers();
-  }
+  if (Math.floor(time * 8) % 4 === 0) updateLasers();
 
   controls.update();
   renderer.render(scene, camera);
 }
 animate();
 
-// Resize
 window.addEventListener('resize', () => {
   camera.aspect = window.innerWidth / window.innerHeight;
   camera.updateProjectionMatrix();
