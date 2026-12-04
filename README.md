@@ -17,6 +17,14 @@ Open `index.html` directly in any modern browser, or enable GitHub Pages (Settin
 - Starmind Mode preset, Randomize, and Export Config (JSON)
 - Orbit controls (drag to rotate, scroll to zoom)
 
+## Security
+
+This is a pure client-side static page with no backend or user data.
+
+- Content Security Policy (CSP) meta tag restricts script and image sources
+- Subresource Integrity (SRI) hashes on all CDN scripts (Three.js + OrbitControls)
+- No secrets, no dynamic code execution, no external API calls that transmit data
+
 ## Background
 
 SpaceX has described Starmind as clusters of approximately 10 satellites linked by ~10 Tbps lasers so they can act as coherent compute units in orbit. This tool makes that idea tangible and editable.
