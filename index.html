@@ -3,6 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdnjs.cloudflare.com https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline'; img-src 'self' https://unpkg.com data: blob:; connect-src 'none'; object-src 'none'; base-uri 'self';">
 <title>Starmind Swarm Designer — Orbital AI Compute</title>
 <style>
   * { margin: 0; padding: 0; box-sizing: border-box; }
@@ -67,8 +68,13 @@
   <div class="footer-note">Inspired by SpaceX Starmind • Built for builders & orbital engineers</div>
 </div>
 
-<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+<!-- Three.js r128 (last non-module version) with Subresource Integrity -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"
+        integrity="sha384-CI3ELBVUz9XQO+97x6nwMDPosPR5XvsxW2ua7N1Xeygeh1IxtgqtCkGfQY9WWdHu"
+        crossorigin="anonymous"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"
+        integrity="sha384-wagZhIFgY4hD+7awjQjR4e2E294y6J2HSnd8eTNc15ZubTeQeVRZwhQJ+W6hnBsf"
+        crossorigin="anonymous"></script>
 <script>
 const container = document.getElementById('container');
 const scene = new THREE.Scene();
@@ -95,10 +101,11 @@ const earthMat = new THREE.MeshPhongMaterial({ color: 0x1a4a7a, shininess: 20, s
 const earth = new THREE.Mesh(earthGeo, earthMat);
 scene.add(earth);
 
+// External Earth texture (CORS-enabled CDN). Falls back to solid color if blocked.
 const textureLoader = new THREE.TextureLoader();
 textureLoader.load('https://unpkg.com/three-globe@2.31.1/example/img/earth-blue-marble.jpg', tex => {
   earthMat.map = tex; earthMat.needsUpdate = true;
-});
+}, undefined, () => console.warn('Earth texture failed to load — using solid color'));
 
 const atmosGeo = new THREE.SphereGeometry(1.08, 64, 64);
 const atmosMat = new THREE.MeshBasicMaterial({ color: 0x66ccff, transparent: true, opacity: 0.15, side: THREE.BackSide });
@@ -210,10 +217,8 @@ function updateLasersAndPackets() {
         const geo = new THREE.BufferGeometry().setFromPoints([pos1.clone(), pos2.clone()]);
         laserGroup.add(new THREE.Line(geo, lineMat));
 
-        // Store for packet animation
         laserSegments.push({ start: pos1.clone(), end: pos2.clone(), t: Math.random() });
 
-        // One packet per link
         const packet = new THREE.Mesh(packetGeo, packetMat);
         packet.userData = { segment: laserSegments[laserSegments.length - 1] };
         packetGroup.add(packet);
@@ -289,7 +294,6 @@ function animate() {
   earth.rotation.y += 0.0012;
   atmosphere.rotation.y += 0.0012;
 
-  // Gentle sun movement for day/night feel
   sun.position.x = Math.cos(time * 0.15) * 6;
   sun.position.z = Math.sin(time * 0.15) * 6;
 
