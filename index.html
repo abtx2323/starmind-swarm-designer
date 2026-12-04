@@ -6,59 +6,38 @@
 <title>Starmind Swarm Designer — Orbital AI Compute</title>
 <style>
   * { margin: 0; padding: 0; box-sizing: border-box; }
-  body { 
-    background: #000; 
-    color: #e0e0e0; 
-    font-family: 'Segoe UI', system-ui, -apple-system, sans-serif; 
-    overflow: hidden; 
-    height: 100vh;
-  }
+  body { background: #000; color: #e0e0e0; font-family: 'Segoe UI', system-ui, sans-serif; overflow: hidden; height: 100vh; }
   #container { position: relative; width: 100%; height: 100vh; }
   canvas { display: block; }
   .ui-panel {
-    position: absolute;
-    top: 20px;
-    left: 20px;
-    width: 320px;
-    background: rgba(10, 12, 18, 0.85);
-    backdrop-filter: blur(12px);
-    border: 1px solid rgba(0, 212, 255, 0.3);
-    border-radius: 12px;
-    padding: 20px;
-    z-index: 10;
-    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.5);
+    position: absolute; top: 20px; left: 20px; width: 330px;
+    background: rgba(10, 12, 18, 0.88); backdrop-filter: blur(16px);
+    border: 1px solid rgba(0, 212, 255, 0.35); border-radius: 14px;
+    padding: 22px; z-index: 10; box-shadow: 0 12px 40px rgba(0,0,0,0.6);
   }
   .ui-panel h1 {
-    font-size: 1.4rem;
-    font-weight: 700;
+    font-size: 1.45rem; font-weight: 700;
     background: linear-gradient(90deg, #fff, #00d4ff);
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
-    margin-bottom: 4px;
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent; margin-bottom: 4px;
   }
-  .subtitle {
-    font-size: 0.75rem;
-    color: #888;
-    margin-bottom: 16px;
-    letter-spacing: 0.5px;
-  }
-  .control-group { margin-bottom: 14px; }
-  label { display: block; font-size: 0.8rem; color: #aaa; margin-bottom: 4px; }
+  .subtitle { font-size: 0.75rem; color: #888; margin-bottom: 18px; letter-spacing: 0.4px; }
+  .control-group { margin-bottom: 12px; }
+  label { display: block; font-size: 0.78rem; color: #aaa; margin-bottom: 4px; }
   input[type="range"] { width: 100%; accent-color: #00d4ff; }
   .value-display { float: right; color: #00d4ff; font-weight: 600; font-variant-numeric: tabular-nums; }
-  .metrics { margin-top: 16px; padding-top: 12px; border-top: 1px solid rgba(255,255,255,0.1); font-size: 0.85rem; }
-  .metric { display: flex; justify-content: space-between; margin-bottom: 6px; }
+  .metrics { margin-top: 14px; padding-top: 12px; border-top: 1px solid rgba(255,255,255,0.08); font-size: 0.82rem; }
+  .metric { display: flex; justify-content: space-between; margin-bottom: 5px; }
   .metric span:last-child { color: #00ffaa; font-weight: 600; }
-  .buttons { margin-top: 16px; display: flex; gap: 8px; }
+  .buttons { margin-top: 14px; display: flex; flex-wrap: wrap; gap: 8px; }
   button {
-    flex: 1; background: rgba(0, 212, 255, 0.15); border: 1px solid #00d4ff; color: #00d4ff;
-    padding: 8px 12px; border-radius: 6px; cursor: pointer; font-size: 0.8rem; transition: all 0.2s;
+    flex: 1; min-width: 90px; background: rgba(0, 212, 255, 0.12); border: 1px solid #00d4ff;
+    color: #00d4ff; padding: 8px 10px; border-radius: 7px; cursor: pointer; font-size: 0.78rem; transition: all 0.2s;
   }
-  button:hover { background: rgba(0, 212, 255, 0.3); color: #fff; }
-  .footer-note { position: absolute; bottom: 16px; left: 20px; font-size: 0.7rem; color: #555; z-index: 10; }
+  button:hover { background: rgba(0, 212, 255, 0.28); color: #fff; }
+  .footer-note { position: absolute; bottom: 16px; left: 20px; font-size: 0.68rem; color: #555; z-index: 10; }
   .legend {
-    position: absolute; bottom: 20px; right: 20px; background: rgba(10, 12, 18, 0.75);
-    padding: 10px 14px; border-radius: 8px; font-size: 0.75rem; z-index: 10; border: 1px solid rgba(255,255,255,0.1);
+    position: absolute; bottom: 20px; right: 20px; background: rgba(10, 12, 18, 0.78);
+    padding: 12px 16px; border-radius: 10px; font-size: 0.74rem; z-index: 10; border: 1px solid rgba(255,255,255,0.1);
   }
 </style>
 </head>
@@ -81,9 +60,10 @@
     <div class="buttons">
       <button id="starmindPreset">Starmind Mode</button>
       <button id="randomize">Randomize</button>
+      <button id="exportBtn">Export Config</button>
     </div>
   </div>
-  <div class="legend">Colored nodes = clusters<br>Blue lines = laser mesh<br>Drag to orbit · Scroll to zoom</div>
+  <div class="legend">Colored nodes = clusters<br>Blue lines + packets = laser mesh<br>Drag to orbit · Scroll to zoom</div>
   <div class="footer-note">Inspired by SpaceX Starmind • Built for builders & orbital engineers</div>
 </div>
 
@@ -104,52 +84,49 @@ controls.dampingFactor = 0.05;
 controls.minDistance = 3;
 controls.maxDistance = 20;
 
-const ambient = new THREE.AmbientLight(0x222244, 0.6);
+const ambient = new THREE.AmbientLight(0x334466, 0.55);
 scene.add(ambient);
-const sun = new THREE.DirectionalLight(0xffffff, 1.2);
-sun.position.set(5, 3, 5);
+const sun = new THREE.DirectionalLight(0xffffff, 1.4);
+sun.position.set(4, 2, 5);
 scene.add(sun);
 
-// Earth with Blue Marble texture
 const earthGeo = new THREE.SphereGeometry(1, 64, 64);
-const earthMat = new THREE.MeshPhongMaterial({ color: 0x1a4a7a, shininess: 15, specular: 0x333333 });
+const earthMat = new THREE.MeshPhongMaterial({ color: 0x1a4a7a, shininess: 20, specular: 0x444444 });
 const earth = new THREE.Mesh(earthGeo, earthMat);
 scene.add(earth);
 
 const textureLoader = new THREE.TextureLoader();
-textureLoader.load(
-  'https://unpkg.com/three-globe@2.31.1/example/img/earth-blue-marble.jpg',
-  (texture) => {
-    earthMat.map = texture;
-    earthMat.needsUpdate = true;
-  },
-  undefined,
-  () => console.warn('Earth texture failed to load, using solid color')
-);
+textureLoader.load('https://unpkg.com/three-globe@2.31.1/example/img/earth-blue-marble.jpg', tex => {
+  earthMat.map = tex; earthMat.needsUpdate = true;
+});
 
-const atmosGeo = new THREE.SphereGeometry(1.06, 64, 64);
-const atmosMat = new THREE.MeshBasicMaterial({ color: 0x4db2ff, transparent: true, opacity: 0.12, side: THREE.BackSide });
+const atmosGeo = new THREE.SphereGeometry(1.08, 64, 64);
+const atmosMat = new THREE.MeshBasicMaterial({ color: 0x66ccff, transparent: true, opacity: 0.15, side: THREE.BackSide });
 const atmosphere = new THREE.Mesh(atmosGeo, atmosMat);
 scene.add(atmosphere);
 
 const starGeo = new THREE.BufferGeometry();
-const starPositions = new Float32Array(3000 * 3);
-for (let i = 0; i < starPositions.length; i++) starPositions[i] = (Math.random() - 0.5) * 200;
-starGeo.setAttribute('position', new THREE.BufferAttribute(starPositions, 3));
-scene.add(new THREE.Points(starGeo, new THREE.PointsMaterial({ color: 0xffffff, size: 0.05, sizeAttenuation: true })));
+const starPos = new Float32Array(4000 * 3);
+for (let i = 0; i < starPos.length; i++) starPos[i] = (Math.random() - 0.5) * 180;
+starGeo.setAttribute('position', new THREE.BufferAttribute(starPos, 3));
+scene.add(new THREE.Points(starGeo, new THREE.PointsMaterial({ color: 0xffffff, size: 0.045, sizeAttenuation: true })));
 
-camera.position.set(0, 2.5, 6);
+camera.position.set(0, 2.4, 5.8);
 controls.update();
 
 let satellites = null;
-let laserLines = null;
+let laserGroup = null;
+let packetGroup = null;
 let currentParams = { planes: 8, satsPerPlane: 48, clusterSize: 10, altitude: 550, inclination: 53 };
+let laserSegments = [];
 
 function getRadius(altKm) { return 1 + (altKm / 6371); }
 
 function buildConstellation() {
   if (satellites) scene.remove(satellites);
-  if (laserLines) scene.remove(laserLines);
+  if (laserGroup) scene.remove(laserGroup);
+  if (packetGroup) scene.remove(packetGroup);
+  laserSegments = [];
 
   const { planes, satsPerPlane, clusterSize, altitude, inclination } = currentParams;
   const radius = getRadius(altitude);
@@ -161,7 +138,7 @@ function buildConstellation() {
   document.getElementById('compute').textContent = `~${(clusters * 10).toLocaleString()} PFLOPS`;
   document.getElementById('laserLinks').textContent = `${clusters} clusters`;
 
-  const satGeo = new THREE.SphereGeometry(0.018, 8, 8);
+  const satGeo = new THREE.SphereGeometry(0.017, 8, 8);
   const satMat = new THREE.MeshBasicMaterial({ color: 0xffffff });
   satellites = new THREE.InstancedMesh(satGeo, satMat, totalSats);
   satellites.instanceColor = new THREE.InstancedBufferAttribute(new Float32Array(totalSats * 3), 3);
@@ -180,15 +157,13 @@ function buildConstellation() {
       const angle = s * satAngleStep + planeOffset * 0.3;
       position.set(
         Math.cos(angle) * radius * Math.cos(inc * (p % 2 === 0 ? 1 : 0.7)),
-        Math.sin(inc) * radius * 0.3 * Math.sin(planeOffset),
+        Math.sin(inc) * radius * 0.28 * Math.sin(planeOffset),
         Math.sin(angle) * radius
       );
       matrix.compose(position, new THREE.Quaternion(), new THREE.Vector3(1,1,1));
       satellites.setMatrixAt(satIndex, matrix);
-
-      // Color by cluster
       const clusterId = Math.floor(satIndex / clusterSize);
-      color.setHSL((clusterId * 0.13) % 1, 0.7, 0.55);
+      color.setHSL((clusterId * 0.11) % 1, 0.75, 0.58);
       satellites.setColorAt(satIndex, color);
       satIndex++;
     }
@@ -197,26 +172,31 @@ function buildConstellation() {
   satellites.instanceColor.needsUpdate = true;
   scene.add(satellites);
 
-  laserLines = new THREE.Group();
-  scene.add(laserLines);
+  laserGroup = new THREE.Group();
+  packetGroup = new THREE.Group();
+  scene.add(laserGroup);
+  scene.add(packetGroup);
+  updateLasersAndPackets();
 }
 
-function updateLasers() {
-  if (!satellites || !laserLines) return;
-  laserLines.clear();
+function updateLasersAndPackets() {
+  laserGroup.clear();
+  packetGroup.clear();
+  laserSegments = [];
 
   const { clusterSize } = currentParams;
   const total = satellites.count;
   const clusters = Math.floor(total / clusterSize);
-  const lineMat = new THREE.LineBasicMaterial({ color: 0x00aaff, transparent: true, opacity: 0.35 });
+  const lineMat = new THREE.LineBasicMaterial({ color: 0x00ccff, transparent: true, opacity: 0.32 });
+  const packetMat = new THREE.MeshBasicMaterial({ color: 0xffffff });
+  const packetGeo = new THREE.SphereGeometry(0.008, 6, 6);
   const dummy = new THREE.Object3D();
   const pos1 = new THREE.Vector3();
   const pos2 = new THREE.Vector3();
 
-  for (let c = 0; c < Math.min(clusters, 50); c++) {
+  for (let c = 0; c < Math.min(clusters, 40); c++) {
     const base = c * clusterSize;
     const size = Math.min(clusterSize, total - base);
-    // Denser mesh: connect each to next 2 neighbors (ring-like)
     for (let i = 0; i < size; i++) {
       for (let offset = 1; offset <= 2 && offset < size; offset++) {
         const i1 = base + i;
@@ -226,11 +206,28 @@ function updateLasers() {
         pos1.setFromMatrixPosition(dummy.matrix);
         satellites.getMatrixAt(i2, dummy.matrix);
         pos2.setFromMatrixPosition(dummy.matrix);
-        const geo = new THREE.BufferGeometry().setFromPoints([pos1, pos2]);
-        laserLines.add(new THREE.Line(geo, lineMat));
+
+        const geo = new THREE.BufferGeometry().setFromPoints([pos1.clone(), pos2.clone()]);
+        laserGroup.add(new THREE.Line(geo, lineMat));
+
+        // Store for packet animation
+        laserSegments.push({ start: pos1.clone(), end: pos2.clone(), t: Math.random() });
+
+        // One packet per link
+        const packet = new THREE.Mesh(packetGeo, packetMat);
+        packet.userData = { segment: laserSegments[laserSegments.length - 1] };
+        packetGroup.add(packet);
       }
     }
   }
+}
+
+function updatePackets(delta) {
+  packetGroup.children.forEach(packet => {
+    const seg = packet.userData.segment;
+    seg.t = (seg.t + delta * 0.8) % 1;
+    packet.position.lerpVectors(seg.start, seg.end, seg.t);
+  });
 }
 
 const planesSlider = document.getElementById('planes');
@@ -240,11 +237,11 @@ const altSlider = document.getElementById('altitude');
 const incSlider = document.getElementById('inclination');
 
 function updateFromUI() {
-  currentParams.planes = parseInt(planesSlider.value);
-  currentParams.satsPerPlane = parseInt(satsSlider.value);
-  currentParams.clusterSize = parseInt(clusterSlider.value);
-  currentParams.altitude = parseInt(altSlider.value);
-  currentParams.inclination = parseInt(incSlider.value);
+  currentParams.planes = +planesSlider.value;
+  currentParams.satsPerPlane = +satsSlider.value;
+  currentParams.clusterSize = +clusterSlider.value;
+  currentParams.altitude = +altSlider.value;
+  currentParams.inclination = +incSlider.value;
   document.getElementById('planesVal').textContent = currentParams.planes;
   document.getElementById('satsVal').textContent = currentParams.satsPerPlane;
   document.getElementById('clusterVal').textContent = currentParams.clusterSize;
@@ -256,27 +253,45 @@ function updateFromUI() {
 [planesSlider, satsSlider, clusterSlider, altSlider, incSlider].forEach(el => el.addEventListener('input', updateFromUI));
 
 document.getElementById('starmindPreset').addEventListener('click', () => {
-  planesSlider.value = 16; satsSlider.value = 80; clusterSlider.value = 10; altSlider.value = 550; incSlider.value = 53;
+  planesSlider.value = 16; satsSlider.value = 72; clusterSlider.value = 10; altSlider.value = 550; incSlider.value = 53;
   updateFromUI();
 });
 
 document.getElementById('randomize').addEventListener('click', () => {
-  planesSlider.value = Math.floor(Math.random() * 18) + 4;
-  satsSlider.value = Math.floor(Math.random() * 80) + 20;
-  clusterSlider.value = Math.floor(Math.random() * 12) + 6;
-  altSlider.value = Math.floor(Math.random() * 600) + 450;
-  incSlider.value = Math.floor(Math.random() * 70) + 20;
+  planesSlider.value = Math.floor(Math.random()*16)+6;
+  satsSlider.value = Math.floor(Math.random()*70)+30;
+  clusterSlider.value = Math.floor(Math.random()*10)+6;
+  altSlider.value = Math.floor(Math.random()*500)+480;
+  incSlider.value = Math.floor(Math.random()*60)+25;
   updateFromUI();
+});
+
+document.getElementById('exportBtn').addEventListener('click', () => {
+  const data = JSON.stringify(currentParams, null, 2);
+  const blob = new Blob([data], { type: 'application/json' });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = 'starmind-constellation.json';
+  a.click();
 });
 
 updateFromUI();
 
 let time = 0;
+let last = performance.now();
 function animate() {
   requestAnimationFrame(animate);
-  time += 0.002;
-  earth.rotation.y += 0.0015;
-  atmosphere.rotation.y += 0.0015;
+  const now = performance.now();
+  const delta = (now - last) / 1000;
+  last = now;
+  time += delta;
+
+  earth.rotation.y += 0.0012;
+  atmosphere.rotation.y += 0.0012;
+
+  // Gentle sun movement for day/night feel
+  sun.position.x = Math.cos(time * 0.15) * 6;
+  sun.position.z = Math.sin(time * 0.15) * 6;
 
   if (satellites) {
     const { planes, satsPerPlane, altitude, inclination } = currentParams;
@@ -290,10 +305,10 @@ function animate() {
       const planePhase = p * planeStep;
       const inc = THREE.MathUtils.degToRad(inclination);
       for (let s = 0; s < satsPerPlane; s++) {
-        const angle = s * satStep + time * (1.2 + p * 0.05) + planePhase * 0.4;
+        const angle = s * satStep + time * (0.9 + p * 0.04) + planePhase * 0.35;
         position.set(
-          Math.cos(angle) * radius * Math.cos(inc * (p % 3 === 0 ? 0.8 : 1)),
-          Math.sin(angle * 0.7 + planePhase) * radius * 0.15 * Math.sin(inc),
+          Math.cos(angle) * radius * Math.cos(inc * (p % 3 === 0 ? 0.85 : 1)),
+          Math.sin(angle * 0.65 + planePhase) * radius * 0.14 * Math.sin(inc),
           Math.sin(angle) * radius
         );
         matrix.compose(position, new THREE.Quaternion(), new THREE.Vector3(1,1,1));
@@ -304,7 +319,8 @@ function animate() {
     satellites.instanceMatrix.needsUpdate = true;
   }
 
-  if (Math.floor(time * 8) % 4 === 0) updateLasers();
+  if (Math.floor(time * 4) % 5 === 0) updateLasersAndPackets();
+  updatePackets(delta);
 
   controls.update();
   renderer.render(scene, camera);
