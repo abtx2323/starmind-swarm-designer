@@ -132,16 +132,18 @@ function makeLabel(text, position) {
   const canvas = document.createElement('canvas');
   canvas.width = 256; canvas.height = 64;
   const ctx = canvas.getContext('2d');
-  ctx.fillStyle = 'rgba(0,0,0,0.6)';
+  ctx.fillStyle = 'rgba(10, 12, 18, 0.8)';
   ctx.fillRect(0, 0, 256, 64);
-  ctx.font = 'bold 28px sans-serif';
+  ctx.font = 'bold 26px Arial, sans-serif';
   ctx.fillStyle = '#ffffff';
   ctx.textAlign = 'center';
-  ctx.fillText(text, 128, 42);
+  ctx.textBaseline = 'middle';
+  ctx.fillText(text, 128, 32);
   const tex = new THREE.CanvasTexture(canvas);
-  const mat = new THREE.SpriteMaterial({ map: tex, transparent: true });
+  tex.needsUpdate = true;
+  const mat = new THREE.SpriteMaterial({ map: tex, transparent: true, depthTest: false, sizeAttenuation: true });
   const sprite = new THREE.Sprite(mat);
-  sprite.scale.set(8, 2, 1);
+  sprite.scale.set(14, 3.5, 1);
   sprite.position.copy(position);
   labelsGroup.add(sprite);
   return sprite;
@@ -449,6 +451,7 @@ document.getElementById('screenshotBtn').addEventListener('click', () => {
 
 document.getElementById('togglePlanets').addEventListener('click', (e) => {
   planetsGroup.visible = !planetsGroup.visible;
+  labelsGroup.visible = planetsGroup.visible;
   e.target.classList.toggle('active', planetsGroup.visible);
 });
 
