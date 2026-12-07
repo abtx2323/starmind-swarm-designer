@@ -10,25 +10,26 @@ Open `index.html` directly in any modern browser, or enable GitHub Pages (Settin
 
 ## Features
 
-- Full 3D Earth with atmosphere and starfield
+- Full 3D Earth with atmosphere and starfield (local Blue Marble texture)
 - Configurable orbital planes, satellites per plane, cluster size, altitude, and inclination
-- Dynamic laser mesh visualization with animated data packets between satellites in each cluster
+- Dynamic laser mesh visualization with animated data packets (star topology + ring + sparse inter-cluster links)
 - Live metrics (total satellites, clusters, estimated PFLOPS)
 - Starmind Mode preset, Randomize, and Export Config (JSON)
 - Orbit controls (drag to rotate, scroll to zoom)
+- **Zero external CDN dependencies** — Three.js and OrbitControls are vendored in `/vendor/`
 
 ## Security
 
 This is a pure client-side static page with no backend or user data.
 
-- Content Security Policy (CSP) meta tag restricts script and image sources. Scripts are allowed only by exact match: the page's own inline script by its SHA-256 hash, and the two CDN files by their full URLs. Nothing else can run, including any injected markup.
-- Subresource Integrity (SRI) hashes on all CDN scripts (Three.js + OrbitControls)
+- Content Security Policy (CSP) meta tag restricts script and image sources to `'self'` + exact SHA-256 hash of the inline script
+- No external script or image CDNs
 - No secrets, no dynamic code execution, no external API calls that transmit data
 
 **After editing the inline `<script>` in `index.html`**, update its hash in the CSP `script-src`, or the browser will block it and the page will load blank. This prints the new value:
 
 ```sh
-node -e "const s=require('fs').readFileSync('index.html','utf8').match(/<script>([\s\S]*?)<\/script>/)[1];console.log(\"'sha256-\"+require('crypto').createHash('sha256').update(s).digest('base64')+\"'\")"
+node -e "const s=require('fs').readFileSync('index.html','utf8').match(/<script>([\\s\\S]*?)<\\/script>/)[1];console.log(\"'sha256-\"+require('crypto').createHash('sha256').update(s).digest('base64')+\"'\")"
 ```
 
 ## Background
@@ -46,6 +47,12 @@ Or serve locally:
 ```bash
 python3 -m http.server 8080
 ```
+
+## Vendored Assets
+
+- `vendor/three.min.js` — Three.js r128
+- `vendor/OrbitControls.js` — OrbitControls for r128
+- `textures/earth-blue-marble.jpg` — High-quality Earth texture
 
 ## Extending It
 
