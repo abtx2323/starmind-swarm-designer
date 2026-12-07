@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-cBXgh5t+z0rrP17jzUKL13tm8Z0S5qlzj7zCKkh+LKg=' https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js; style-src 'self' 'unsafe-inline'; img-src 'self' https://unpkg.com data: blob:; connect-src 'none'; object-src 'none'; base-uri 'self';">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-mSt3ziHdkjomFet9VJ7SrUt2idVct05COV+UEKkkB58='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'none'; object-src 'none'; base-uri 'self'; frame-ancestors 'none';">
 <title>Starmind Swarm Designer — Orbital AI Compute</title>
 <style>
   * { margin: 0; padding: 0; box-sizing: border-box; }
@@ -79,12 +79,8 @@
   <div class="footer-note">Inspired by SpaceX Starmind • Built for builders & orbital engineers</div>
 </div>
 
-<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"
-        integrity="sha384-CI3ELBVUz9XQO+97x6nwMDPosPR5XvsxW2ua7N1Xeygeh1IxtgqtCkGfQY9WWdHu"
-        crossorigin="anonymous"></script>
-<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"
-        integrity="sha384-wagZhIFgY4hD+7awjQjR4e2E294y6J2HSnd8eTNc15ZubTeQeVRZwhQJ+W6hnBsf"
-        crossorigin="anonymous"></script>
+<script src="vendor/three.min.js"></script>
+<script src="vendor/OrbitControls.js"></script>
 <script>
 const container = document.getElementById('container');
 const scene = new THREE.Scene();
@@ -112,7 +108,7 @@ const earth = new THREE.Mesh(earthGeo, earthMat);
 scene.add(earth);
 
 const textureLoader = new THREE.TextureLoader();
-textureLoader.load('https://unpkg.com/three-globe@2.31.1/example/img/earth-blue-marble.jpg', tex => { earthMat.map = tex; earthMat.needsUpdate = true; });
+textureLoader.load('textures/earth-blue-marble.jpg', tex => { earthMat.map = tex; earthMat.needsUpdate = true; });
 earthMat.shininess = 30; earthMat.specular = new THREE.Color(0x444444);
 
 const atmos = new THREE.Mesh(new THREE.SphereGeometry(1.08, 48, 48), new THREE.MeshBasicMaterial({ color: 0x66ccff, transparent: true, opacity: 0.15, side: THREE.BackSide }));
@@ -365,6 +361,22 @@ function updateLasersAndPackets() {
       }
     }
   }
+
+    // Inter-cluster links (sparse, for coherent swarm compute)
+    if (!performanceMode && clusters > 1) {
+      for (let c = 0; c < Math.min(clusters, maxClusters) - 1; c += 3) {
+        const base1 = c * clusterSize;
+        const base2 = Math.min((c + 1) * clusterSize, total - 1);
+        if (base1 >= total || base2 >= total) continue;
+        satellites.getMatrixAt(base1, dummy.matrix);
+        pos1.setFromMatrixPosition(dummy.matrix);
+        satellites.getMatrixAt(base2, dummy.matrix);
+        pos2.setFromMatrixPosition(dummy.matrix);
+        const interMat = new THREE.LineBasicMaterial({ color: 0xff66aa, transparent: true, opacity: 0.25 });
+        laserGroup.add(new THREE.Line(new THREE.BufferGeometry().setFromPoints([pos1.clone(), pos2.clone()]), interMat));
+        laserSegments.push({ start: pos1.clone(), end: pos2.clone(), t: Math.random() });
+      }
+    }
 }
 
 function updatePackets(delta) {
