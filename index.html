@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-mSt3ziHdkjomFet9VJ7SrUt2idVct05COV+UEKkkB58='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'none'; object-src 'none'; base-uri 'self'; frame-ancestors 'none';">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-zbmk2hTuA1duFaEy/K/xMdDN8epnewyolyDUGRw8hyc='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'none'; object-src 'none'; base-uri 'self'; frame-ancestors 'none';">
 <title>Starmind Swarm Designer — Orbital AI Compute</title>
 <style>
   * { margin: 0; padding: 0; box-sizing: border-box; }
@@ -96,22 +96,24 @@ controls.dampingFactor = 0.05;
 controls.minDistance = 3;
 controls.maxDistance = 900;
 
-const ambient = new THREE.AmbientLight(0x222244, 0.4);
+const ambient = new THREE.AmbientLight(0x334466, 0.55);
 scene.add(ambient);
-const sun = new THREE.DirectionalLight(0xffffff, 1.5);
-sun.position.set(6, 3, 7);
+const hemi = new THREE.HemisphereLight(0x88aaff, 0x112233, 0.4);
+scene.add(hemi);
+const sun = new THREE.DirectionalLight(0xffffee, 1.8);
+sun.position.set(8, 4, 6);
 scene.add(sun);
 
 const earthGeo = new THREE.SphereGeometry(1, 64, 64);
-const earthMat = new THREE.MeshPhongMaterial({ color: 0x1a4a7a, shininess: 20, specular: 0x555555 });
+const earthMat = new THREE.MeshPhongMaterial({ color: 0x1a4a7a, shininess: 45, specular: 0x888888, emissive: 0x001122 });
 const earth = new THREE.Mesh(earthGeo, earthMat);
 scene.add(earth);
 
 const textureLoader = new THREE.TextureLoader();
 textureLoader.load('textures/earth-blue-marble.jpg', tex => { earthMat.map = tex; earthMat.needsUpdate = true; });
-earthMat.shininess = 30; earthMat.specular = new THREE.Color(0x444444);
+earthMat.shininess = 45; earthMat.specular = new THREE.Color(0x666666);
 
-const atmos = new THREE.Mesh(new THREE.SphereGeometry(1.08, 48, 48), new THREE.MeshBasicMaterial({ color: 0x66ccff, transparent: true, opacity: 0.15, side: THREE.BackSide }));
+const atmos = new THREE.Mesh(new THREE.SphereGeometry(1.12, 64, 64), new THREE.MeshBasicMaterial({ color: 0x88ddff, transparent: true, opacity: 0.22, side: THREE.BackSide }));
 scene.add(atmos);
 
 const starGeo = new THREE.BufferGeometry();
@@ -225,7 +227,7 @@ function buildConstellation() {
   document.getElementById('shell2Val').textContent = shell2 > 0 ? shell2 + ' km' : 'Off';
 
   const satGeo = new THREE.SphereGeometry(0.016, 8, 8);
-  const satMat = new THREE.MeshBasicMaterial({ color: 0xffffff });
+  const satMat = new THREE.MeshBasicMaterial({ color: 0xffffff }); // emissive via instance colors
   satellites = new THREE.InstancedMesh(satGeo, satMat, totalSats);
   satellites.instanceColor = new THREE.InstancedBufferAttribute(new Float32Array(totalSats * 3), 3);
 
@@ -315,7 +317,7 @@ function updateLasersAndPackets() {
   const total = satellites.count;
   const clusters = Math.floor(total / clusterSize);
   const maxClusters = performanceMode ? 15 : 35;
-  const lineMat = new THREE.LineBasicMaterial({ color: 0x00d4ff, transparent: true, opacity: 0.35 });
+  const lineMat = new THREE.LineBasicMaterial({ color: 0x00eeff, transparent: true, opacity: 0.55, blending: THREE.AdditiveBlending });
   const packetMat = new THREE.MeshBasicMaterial({ color: 0x00ffcc });
   const packetGeo = new THREE.SphereGeometry(0.006, 5, 5);
   const dummy = new THREE.Object3D();
@@ -372,7 +374,7 @@ function updateLasersAndPackets() {
         pos1.setFromMatrixPosition(dummy.matrix);
         satellites.getMatrixAt(base2, dummy.matrix);
         pos2.setFromMatrixPosition(dummy.matrix);
-        const interMat = new THREE.LineBasicMaterial({ color: 0xff66aa, transparent: true, opacity: 0.25 });
+        const interMat = new THREE.LineBasicMaterial({ color: 0xff4488, transparent: true, opacity: 0.45, blending: THREE.AdditiveBlending });
         laserGroup.add(new THREE.Line(new THREE.BufferGeometry().setFromPoints([pos1.clone(), pos2.clone()]), interMat));
         laserSegments.push({ start: pos1.clone(), end: pos2.clone(), t: Math.random() });
       }
