@@ -21,9 +21,15 @@ Open `index.html` directly in any modern browser, or enable GitHub Pages (Settin
 
 This is a pure client-side static page with no backend or user data.
 
-- Content Security Policy (CSP) meta tag restricts script and image sources
+- Content Security Policy (CSP) meta tag restricts script and image sources. Scripts are allowed only by exact match: the page's own inline script by its SHA-256 hash, and the two CDN files by their full URLs. Nothing else can run, including any injected markup.
 - Subresource Integrity (SRI) hashes on all CDN scripts (Three.js + OrbitControls)
 - No secrets, no dynamic code execution, no external API calls that transmit data
+
+**After editing the inline `<script>` in `index.html`**, update its hash in the CSP `script-src`, or the browser will block it and the page will load blank. This prints the new value:
+
+```sh
+node -e "const s=require('fs').readFileSync('index.html','utf8').match(/<script>([\s\S]*?)<\/script>/)[1];console.log(\"'sha256-\"+require('crypto').createHash('sha256').update(s).digest('base64')+\"'\")"
+```
 
 ## Background
 
