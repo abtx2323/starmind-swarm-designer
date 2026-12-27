@@ -12,8 +12,7 @@ If you discover a security issue (e.g. XSS via future features, supply-chain ris
 
 - Static HTML/JS only — no backend, no secrets, no user data stored.
 - Uses Content-Security-Policy to restrict script and image sources.
-- External CDNs (cdnjs, jsdelivr, unpkg) are used for Three.js and textures. Pin versions and review if needed.
-- For higher security, host the Three.js files yourself and serve everything from the same origin.
+- No external CDNs are loaded at runtime. Three.js, OrbitControls and the Earth texture are served from this repository; `scripts/vendor.sh` downloads pinned versions of them.
 - If the repository is public, do not commit any credentials, API keys, or private data.
 
 ## Recommended Settings
