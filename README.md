@@ -50,9 +50,22 @@ python3 -m http.server 8080
 
 ## Vendored Assets
 
-- `vendor/three.min.js` — Three.js r128
-- `vendor/OrbitControls.js` — OrbitControls for r128
-- `textures/earth-blue-marble.jpg` — High-quality Earth texture
+- `vendor/three.min.js` — Three.js r128 (three@0.128.0 `build/three.min.js`, global build, MIT; license in `vendor/LICENSE-three.txt`)
+- `vendor/OrbitControls.js` — OrbitControls, global build that attaches `THREE.OrbitControls`
+- `textures/earth-blue-marble.jpg` — Earth texture from the three-globe 2.31.1 package (`example/img/earth-blue-marble.jpg`), derived from NASA Blue Marble imagery, which is public domain. Credit: NASA.
+- `vendor/SHA256SUMS` — SHA-256 checksums of the three files above
+
+To re-download the pinned Three.js and Earth texture and verify their checksums:
+
+```bash
+./scripts/vendor.sh
+```
+
+To check that every vendored file and referenced asset is present, real, and matches its checksum, and that the CSP hash matches the inline script:
+
+```bash
+node scripts/check-assets.mjs
+```
 
 ## Extending It
 
