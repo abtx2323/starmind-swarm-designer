@@ -1,0 +1,8 @@
+# sha256 checksums of the vendored assets, checked by scripts/check-assets.mjs
+# and by scripts/vendor.sh after download. Paths are relative to the repo root.
+# vendor/three.min.js              three@0.128.0 (r128) build/three.min.js, npm registry tarball
+# vendor/OrbitControls.js         committed copy (see scripts/vendor.sh); verified, never re-downloaded
+# textures/earth-blue-marble.jpg  three-globe@2.31.1 example/img/earth-blue-marble.jpg, npm registry tarball
+9274bbcec8d96168626c732b5d31c775aa8cfb7eaa0599bec0c175908a2c1ce2  vendor/three.min.js
+992f6127a21243bc1e4ff787a74ccc86a7527bee47f2e8f97d2069d7b482994d  vendor/OrbitControls.js
+228deba2e4b600146bdcb6cfa359b8ead6aacc2b1c13550a29cd82824cfa1c01  textures/earth-blue-marble.jpg
